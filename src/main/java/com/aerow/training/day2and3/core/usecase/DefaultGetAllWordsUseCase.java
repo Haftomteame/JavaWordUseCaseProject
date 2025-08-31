@@ -18,6 +18,6 @@ public class DefaultGetAllWordsUseCase implements GetAllWordsUseCase {
 
     @Override
     public GetAllWordsUseCaseResponse getAllWords() {
-        return new GetAllWordsUseCaseResponse(List.of(new Word()));
+        return new GetAllWordsUseCaseResponse(List.of(new Word("1", "test", 4, 0)));
     }
 }

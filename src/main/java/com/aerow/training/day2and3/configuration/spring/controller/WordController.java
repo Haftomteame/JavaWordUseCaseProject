@@ -5,6 +5,7 @@ import com.aerow.training.day2and3.core.usecase.IngestWordUseCase;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+import com.aerow.training.day2and3.core.usecase.IngestWordUseCaseRequest;
 
 /**
  * Vos deux endpoints, un pour sauvegarder un mot et l'autre pour tous les récupérer,
@@ -26,11 +27,14 @@ public class WordController {
 
     @PostMapping
     public String saveWord(@RequestBody String word) {
-        throw new UnsupportedOperationException("Not kebab supported yet.");
+        IngestWordUseCaseRequest request = new IngestWordUseCaseRequest(word);
+        return ingestWordUseCase.ingestWord(request).wordId();
     }
 
     @GetMapping
     public List<String> getAllWords() {
-        return List.of("IPSSI kings");
+        return getAllWordsUseCase.getAllWords().words().stream()
+            .map(word -> word.value())
+            .toList();
     }
 }

@@ -17,6 +17,7 @@ dependencies {
     // spring
     implementation("org.springframework.boot:spring-boot-starter")
     implementation("org.springframework.boot:spring-boot-starter-web")
+    implementation("org.springframework.boot:spring-boot-starter-jdbc")
     // pour tester les webservices quand démarré
     implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:2.2.0")
     // junit notamment pour le tdd

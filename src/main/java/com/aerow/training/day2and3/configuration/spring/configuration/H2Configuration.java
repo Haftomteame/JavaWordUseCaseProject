@@ -11,15 +11,14 @@ import com.aerow.training.day2and3.infra.inmemory.H2WordRepository;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.context.annotation.Profile;
-import org.springframework.jdbc.core.JdbcTemplate;
 
 @Configuration
 @Profile("h2")
 public class H2Configuration {
 
     @Bean
-    WordRepository wordRepository(JdbcTemplate jdbcTemplate) {
-        return new H2WordRepository(jdbcTemplate);
+    WordRepository wordRepository() {
+        return new H2WordRepository();
     }
 
     // @Bean
